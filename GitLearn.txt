@@ -1,0 +1,104 @@
+Git commands for Tagging 
+git tag<tagname> - Create a Lightweight tag
+git tag -a <tagname><commit-hash> - Tag a Specifc commit
+git tag -a <tagname> -m "message" - Create an annotated tag
+git tag - List tags
+git show <tagname> - Show tag details
+
+what is a Tag ?
+a tag in a git is like label or bookmark for a Specific commit 
+Tags are Most often used to mark important Points in your project Like Releases 
+Tags are simple and Reliable way to keep Track of Versions and share them with your Team and users
+
+Create a Lightweight Tag
+a Lightweight tag is just a name for a commit 
+its a quick and simple but does not store extra information
+
+Annotated Tags : Stores author,date and message recommended for releases and sharing with others |
+Lightweight Tag : Just a simple name for a commit (no extra info Like a Bookmark)
+
+git tag v1.0
+
+create an annotate Tag (-a -m)
+an annotated Tag stores your name the date and a message 
+This is Recommended for Most Uses
+ex : git tag -a v1.0 -m "Version 1.0 release"
+
+Tag a specific commit 
+You can Tag a Specific Commit by speciftying its hash 
+
+git tag v1.1 1a2b3c4d
+
+Git stash 
+----------------------------
+git stash - stash your changes 
+git stash push -m "message" stash with a message 
+git stash list - List all stashes 
+git stash branch <Branchname> - Create a Branch from a Stash 
+
+
+what is Git stash ? why use it ?
+sometimes you need to quickly switch tasks or fix a bug,but youre not Ready to comnmit upur work 
+
+git stash lets you save your uncommitted changes and return to clean working directory 
+
+The uses of Stashing 
+Switch the Branches safely : Save your work before changing Branches 
+Handle Emergencies : stash your work to fix something urgent then restore it 
+Keep your work in progress safe : Avoid messy commits or losing changes 
+
+Stash your changes (git stash)
+save your current changes (both staged and Unstaged tracked files)
+
+What gets stashed?
+Tracked files (both staged and unstaged) are stashed by default.
+Untracked files (new files not yet added to Git) are not stashed by default.
+To stash untracked files too, use git stash -u (or --include-untracked).
+
+
+How to stash your work 
+
+git stash 
+saved working directory and index state wip main : 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
