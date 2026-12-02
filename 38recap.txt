@@ -1,0 +1,175 @@
+Day-38
+---------------------
+-s3  simple storage service 
+-s3 is unlimited storage
+-s3 is serverless
+-In s3 we will create Buckets,The Buckets Contains Objects,the name of the Object called as key.
+-s3 is regional 
+-buckets names are universal
+-By default Buckets are private 
+-if you want to make the Buckets Public,we can make it using ACL(Access Control List)
+-the Maximum Buckets we can Create in a Region is 100
+-s3 WORM MODEL(WRITE ONCE READ MANY TIMES)
+-versioning is not enabled by default
+-versioning is enabled on bucket level and applied on object level
+->whenever we delete the original object we can restore by using delete marker.if we go and delete the delete marker Automatically the Object will be Restored.delete marker will be applied on Latest Versions only 
+
+
+Storage Classes
+----------------------------------
+-whenever we upload any object selecting a storage class is Mandatory
+-standard Frequently Accessed : data is critical
+-Standard infrequently : data is not critical and data is not accessed frequently there is retrival charges for this class
+-frequently accessed but the data is not critical (Reduced redundancy storage)
+-infrequently accessed but the data is not critical it is also called as 1 zone ia (infrequently,data is not critical)
+-Intelligent tier : it is basically unkown access tier it is basically changes from frequent to infrequent and infrequent   to freqent 
+-S3 Glaciar : The data is not used at all the time once in a year we will access.in glaciar we will create vaults and create a zip file.in one zip file we can upload upto 40TB.we can have unlimited number of archieves we can have upto 1000 vaults .The Retrival time is more 
+1.expdited : 1 min to 5 min for retriving the data
+2.standard: 3hours to 5hours for retriving the data 
+3.Bulk : 5hours to 12 hours for retriving the data 
+-if the customer dont want to accees the data any time we will use deep glaciar.
+
+there are 2 types of Buckets 
+1.General purpose buckets 
+2.directory bucket |  express bucket
+
+
+Lifecycle Management (LCM): IT Will help to move one Storage class to another storage class Automatically we will create LCM rules to automate this 
+
+there are two actions 
+1.transission - upto 90 days it will be transission
+2.expiration - if we want to remove the files enable expiration 
+
+Create LCM Rules for cost Optimization 
+
+-if we enable server access logs we will get the users who are accessing the server logs.
+
+-server access logs is enable to get the logs of the Bucket ,Logs are not in Readable format because there is no delimirter and nothing
+
+
+-Athena   : this athena used by developers 
+they will create table and vreate coloums for that and add the logs in the rows and coloums and access the data using this .
+
+
+-object logs are accessed by cloud trail and bucket logs are accessed by server access logs 
+
+
+-if we lock an object we cannot modify we cannot edit the object.
+
+
+CORS - CROSS ORIGIN RESOURCE SHARING
+
+If we are accessing the objects on the same bucket then the objects will be shared if its not on the same bucket then it will not be shared.by this we can understand CORS is not enabled.we should enable the cors on bucket 2 where the bucket 2 objects are shared to bucket 1
+
+CRR(CROSS REGION REPLICATION)
+SRR(SAME REGION APPLICATION)
+
+When the two buckets are in different regions then we need to enable CRR rule so that the files in the buckets are replicated between two diffrent regions.we need to enable the Versioning for this.
+if do this Thing in the Same Region then it is Called SRR 
+
+for security of the S3 bucket we will encrypt the Bucket 
+Encryption Can be done by two ways 
+1.Intransit
+2.at rest
+
+
+for S3 we will use at rest by Using KMS.
+
+
+amazon s3 has 3 types of encryption
+
+Server side Encryption (SSE)
+SSE-S3(AWS MANAGED KEY)(Default)
+SSE-KMS(AWS KMS KEY)
+SSE-C(CUSTOMER PROVIDED KEYS)
+
+Client side encryption = should be handled by customer 
+
+Intransit encryption=HTTPS
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-
