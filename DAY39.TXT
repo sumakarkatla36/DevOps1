@@ -1,0 +1,216 @@
+DAY39
+----------------------
+s3 REQUESTER PAYS 
+------------------------------------
+in general buccket owner pay for all s3 storage and data transfer cost associated with their bucket. with requester pays bucket the requester instead of the bucket owner pays the cost of the data download from the bucket . helpful if you want to share the large set of the data . the requester must be authenticated in AWS so that aws knows where to charge 
+
+S3 event Notifications
+---------------------------------
+This has 3 Destinations/Targets 
+SNS
+LAMBDA
+SQS
+
+S3 Batch Operations 
+-----------------------------
+Perform Bulk Operations on Exisiting  S3 Objects with a Single Request 
+
+S3 Access Points 
+-------------------------------
+Access Points simply security Management for S3 Buckets 
+
+USERS                                    ACCESS POINTS                        PREFIX
+Devops Users                         Devops Access Point                    /Devops 
+Developer Users                     Developer Access Point                /Developer 
+Testing Users                          Testing Access Point                    /Testing 
+
+Instead of writing Critical Bucket Policies,You can Create Access Points to Each profile and Give the DNS name to the users to access their respective folders in the Buckets 
+
+Access points can be Public or Private 
+
+
+Practicals 
+Login to the AWS Console 
+
+goto S3 service 
+
+
+if you want to delete a Bucket we need to emplty the Bucket then only we are able to delete the Bucket 
+
+
+how to delete a Bucket 
+go to the Bucket 
+go to permissions and delete the bucket Policy of the Bucket 
+and comeback and empty the Bucket and then Delete the Bucket 
+
+How to Create a S3 bucket
+1.click on Create  a Bucket 
+2.select General Purpose As Bucket type 
+3.give a Unique Bucket name 
+4.Object Ownership as ACL should be Disabled for Private Bucket and ACL should be enabled for Public Bucket 
+5.block public acesss should be markked
+6.By Default Versioning is Disabled 
+7.Tags are Optional 
+8 Encryption should be Given As Server side Encryption (SSE-S3)
+9.Bucket key should be enabled 
+10. In Advance settings Object Lock should be disabled 
+then Click on Create Bucket 
+
+how to Create a Public Bucket above mentioned is for Private Bucket 
+ACL SHOULD BE ENABLED 
+And Block users will be Unmarked and acknowledge to Become Public Bucket 
+then click on Create Bucket 
+
+ARN Sould be used in IAM Policy for Giving Permission to the IAM user 
+
+if you want to delete a bucket empty it and delete the bucket 
+
+S3 OBJECTS
+------------------------
+This is the Place where we can Upload our files we can uploda any kind of files.From the Console we can upload Upto 160GB of data 
+->we can drag and upload the files or we can add files 
+
+->S3 is free Upto 5GB only 
+
+->This is the Private Bucket 
+
+->if we want to make the Bucket as a Public Bucket we can make it By using the IAM Policies or Access control List Policy 
+
+S3 Properties 
+---------------------
+in properties we need to select the Storage Class for the S3 Buket 
+
+1.standard frequent 
+2.standard Infrequent 
+3.Reduced Redundancy 
+4.glaciar 
+5.Deep Glaciar 
+6.onezone ia 
+7.Intelligent tier 
+
+if we want to make a Object Public select the Object and Select the Option make Public using ACL then we can Make the Object as Public Object so that  
+
+
+we can give the access to the other users by using the presigned urls 
+
+
+Versioning
+--------------------------
+Versioning can be done to Public and private Bucket as well 
+
+while Creating the Buckets enable Versioning
+
+then click on Create Bucket 
+
+*how to find if a bucket has Versioning enabled or Not 
+go to Buckets select a Bucket if that Bucket has Show Versions beside a Search Tab then we know that the Bucket has Versioning Enabled 
+
+Versioning is nothing But whenever we Upload the files then the original file Uploaded as the Latest Version and the file that is already there is gone to the Versions tab
+
+if we delete the Original file we can restore by using delete marker 
+show versionings 
+Select two delete Markers 
+click on Delete 
+then we get our files Back 
+
+go to Properties 
+
+if no one come and edit the Bucket Properties we need to enable the MFA Delete 
+
+this can be done only by using CLI 
+
+How to suspend the Versioning ?
+Select edit Bucket Versioning 
+select Suspend and Acknowledge and click on Save Changes 
+Now the versioning is Suspended 
+
+if the Versioning is not enabled whenever we delete a file then there is no chance of Restoring the file 
+
+Versionings are Billable upto 5gb it is Free 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
++
