@@ -1,0 +1,156 @@
+DAY - 40 
+---------------
+Cors (Cross origin resource sharing)
+
+we need to create a Public Bucket and upload a index.html and load.html
+
+and also we need to create another bucket and upload another load.html 
+
+in the index.html we need to edit the load.html
+
+and we need to enable the Cors on the second Bucket then Only we will get the cross origin resource sharing 
+
+Metrics 
+-------------------
+we will get the graph whenever a Huge data in the Bucket 
+
+Storage class analysis
+----------------------------------
+if we want to know which objects are frequently used which objects are not frequently used then we will get to know the objects are of which type.
+
+Management 
+----------------------------
+Lifecycle rules
+Replication Rules 
+Inventory configuration 
+
+
+Lifecycle rules (LCM):IF WE want to move the one storage class to anpother storage class then we will create the lifecycle rules.
+there is transmission stage and expiration stage 
+
+Replication Rules
+---------------------------
+CRR (Cross Region Replication)
+SRR(Same region Replication)
+
+Versioning is Mandatory 
+we need to create 2 buckets crrbk1 automatically it will be replicated to crrbkt2
+
+While Creating the CRR buckets we need to enable the Versioning 
+
+create 2 buckets with both of them enabling the versioning
+
+for example we need to create the Replication from bucket 1 to Bucket 2.we need to create a Rule in bucket 1 so that there will be the replication in Bucket 2
+
+How to Create A CRR rule ?
+1.Go to Management 
+2.goto Replication rules 
+3.click on Create Replication rule 
+4.give the replication name
+5.the status should be given as Enabled
+6.source will be the same bucket 
+7.Destination will be the same region bucket or Different Region Bucket based On CRR OR SRR 
+8.choose the Bucket 
+9.Create a IAM Role 
+10.no need of all other things if you want we can enable 
+
+
+whenever we upload files in the bucket1 the same files will be in bucket 2 also
+
+
+elastic file System  (EFS)
+------------------------------
+EFS is completely Managed by AWS
+EFS is only for Linux EC2 instance 
+EFS works with NFS Protocol
+EFS Is a File Based Storage 
+EFS doesnt Require any Pre Provisioning (it will be automatically increases and decreases based on the data you put in EFS)
+EFS Can be Mounted to Multiple EC2 instances at the same time across AZS 
+EFS can be replicated to Other Regions 
+
+whenever you create a EFS aws will Give you EFS DNS NAME we need to mount the EFS to EC2 instance 
+
+Login to the Linux ec2 Instance 
+inorder to mount the EFS we need to install a Package yum install -y NFS-UTILS
+Because the EFS will use the NFS protocol
+we will craete a directory to that directory we need to mount the EFS 
+mkdir EFSTEST
+we need to mount it the command to mount it is mount -t nfs4 efsdnsname:/ efstest/
+by this the efs is mounted to the directory 
+
+whenever we create the files in that directory then all the data will be sitting in that directory 
+
+Launch one more ec2 instance 
+install the nfs package and create a directory and mount the efs then we will see the efs data in 2nd EC2 instance also.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
